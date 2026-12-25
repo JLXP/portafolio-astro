@@ -1,0 +1,29 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'a'> {
+  href: string;
+}
+
+const { href, class: className, ...attrs } = Astro.props;
+---
+
+<a href={href} class:list={['text-link t-label', className]} {...attrs}><slot /></a>
+
+<style>
+  .text-link {
+    display: inline-block;
+    padding-block: 10px;
+    color: var(--primario);
+    text-decoration: underline;
+    text-decoration-thickness: from-font;
+    text-underline-position: from-font;
+    white-space: nowrap;
+  }
+
+  @media (hover: hover) {
+    .text-link:hover {
+      text-decoration-thickness: 2px;
+    }
+  }
+</style>

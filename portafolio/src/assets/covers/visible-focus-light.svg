@@ -1,0 +1,19 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="378" height="230" viewBox="0 0 378 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Portada">
+<g clip-path="url(#clip0_0_4)">
+<rect width="378" height="230" rx="16" fill="#D9E7FD"/>
+<path id="Forma" d="M0 0H115V115L0 0Z" fill="#7DB3FF"/>
+<path id="Forma_2" d="M115 0H230C230 63.5145 178.514 115 115 115V0Z" fill="#1550D4"/>
+<path id="Forma_3" d="M115 115H230L115 230V115Z" fill="#7DB3FF"/>
+<path id="Forma_4" d="M230 0H345L230 115V0Z" fill="#1550D4"/>
+<path id="Forma_5" d="M345 230H230C230 166.486 281.486 115 345 115V230Z" fill="#FFB86B"/>
+<path id="Forma_6" d="M345 0H460C460 63.5145 408.514 115 345 115V0Z" fill="#1550D4"/>
+<path id="Forma_7" d="M345 115V230H460L345 115Z" fill="#7DB3FF"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_4">
+<rect width="378" height="230" rx="16" fill="white"/>
+</clipPath>
+</defs>
+</svg>

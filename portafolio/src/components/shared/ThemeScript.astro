@@ -1,0 +1,15 @@
+---
+/**
+ * Decide el tema antes del primer pintado para evitar el parpadeo.
+ * Va en línea (`is:inline`) para que Astro no lo empaquete ni lo difiera.
+ */
+---
+
+<script is:inline>
+  (() => {
+    const saved = localStorage.getItem('theme');
+    const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.dataset.theme =
+      saved === 'light' || saved === 'dark' ? saved : dark ? 'dark' : 'light';
+  })();
+</script>

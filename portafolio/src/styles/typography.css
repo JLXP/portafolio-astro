@@ -1,0 +1,103 @@
+/*
+ * Estilos de texto de Figma (Portafolio/*). Cada clase cambia a su versión
+ * "móvil" por debajo de 768px, igual que en el diseño.
+ */
+
+.t-display {
+  font-size: 41px;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.t-h1 {
+  font-size: 35px;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.t-h2 {
+  font-size: 29px;
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+}
+
+.t-h3 {
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+}
+
+.t-lead {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.003em;
+}
+
+.t-body {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.t-label {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.t-small {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.t-code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+@media (min-width: 768px) {
+  .t-display {
+    font-size: clamp(48px, 4.861vw, 70px);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+  }
+
+  .t-h1 {
+    font-size: clamp(40px, 3.75vw, 54px);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+
+  .t-h2 {
+    font-size: 38px;
+    line-height: 1.14;
+    letter-spacing: -0.02em;
+  }
+
+  .t-h3 {
+    font-size: 24px;
+    line-height: 1.26;
+  }
+
+  .t-lead {
+    font-size: 21px;
+    letter-spacing: -0.005em;
+  }
+
+  .t-body {
+    font-size: 17px;
+    line-height: 1.62;
+  }
+
+  .t-code {
+    font-size: 15px;
+  }
+}

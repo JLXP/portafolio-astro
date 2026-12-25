@@ -1,0 +1,117 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import { anchorId, routes, useTranslations, type Lang } from '@/i18n';
+import { postRepository } from '@/modules/blog';
+import PostRow from '@/modules/blog/components/PostRow.astro';
+import { profileRepository } from '@/modules/profile';
+import AboutSection from '@/modules/profile/components/AboutSection.astro';
+import Hero from '@/modules/profile/components/Hero.astro';
+import { projectRepository } from '@/modules/projects';
+import ProjectCard from '@/modules/projects/components/ProjectCard.astro';
+import ProjectFeature from '@/modules/projects/components/ProjectFeature.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const HOME_PROJECTS = 3;
+const HOME_POSTS = 4;
+/** En móvil el diseño muestra 2 proyectos y 3 notas. */
+const MOBILE_PROJECTS = 2;
+const MOBILE_POSTS = 3;
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const [profile, projects, posts] = await Promise.all([
+  profileRepository.get(lang),
+  projectRepository.getAll(lang),
+  postRepository.getAll(lang),
+]);
+
+const [mainProject, ...otherProjects] = projects.slice(0, HOME_PROJECTS);
+const latestPosts = posts.slice(0, HOME_POSTS);
+const projectsId = anchorId(lang, 'projects');
+---
+
+<BaseLayout lang={lang} alternates={{ es: routes.home('es'), en: routes.home('en') }}>
+  <Hero lang={lang} profile={profile} />
+
+  {
+    mainProject && (
+      <section class="container section projects" id={projectsId} aria-labelledby={`${projectsId}-title`}>
+        <SectionHeader
+          id={`${projectsId}-title`}
+          title={t('home.projectsTitle')}
+          link={{ href: routes.projects(lang), label: t('home.projectsLink') }}
+        />
+        <ProjectFeature lang={lang} project={mainProject} />
+        {otherProjects.length > 0 && (
+          <div class="projects__grid">
+            {otherProjects.map((project, index) => (
+              <ProjectCard
+                lang={lang}
+                project={project}
+                class={index + 2 > MOBILE_PROJECTS ? 'hide-mobile' : undefined}
+              />
+            ))}
+          </div>
+        )}
+      </section>
+    )
+  }
+
+  {
+    latestPosts.length > 0 && (
+      <section class="container section posts" aria-labelledby="latest-posts-title">
+        <SectionHeader
+          id="latest-posts-title"
+          title={t('home.blogTitle')}
+          link={{ href: routes.blog(lang), label: t('home.blogLink') }}
+        />
+        <div>
+          {latestPosts.map((post, index) => (
+            <PostRow
+              lang={lang}
+              post={post}
+              class={index + 1 > MOBILE_POSTS ? 'hide-mobile' : undefined}
+            />
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <AboutSection lang={lang} profile={profile} />
+</BaseLayout>
+
+<style>
+  .projects {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .projects__grid {
+    display: grid;
+    gap: 36px;
+  }
+
+  .posts {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  @media (min-width: 768px) {
+    .projects {
+      gap: 64px;
+    }
+
+    .projects__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+    }
+  }
+</style>

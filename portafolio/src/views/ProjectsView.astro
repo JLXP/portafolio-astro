@@ -1,0 +1,46 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { routes, useTranslations, type Lang } from '@/i18n';
+import { projectRepository } from '@/modules/projects';
+import ProjectCard from '@/modules/projects/components/ProjectCard.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const projects = await projectRepository.getAll(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  title={t('projects.title')}
+  description={t('projects.description')}
+  alternates={{ es: routes.projects('es'), en: routes.projects('en') }}
+  current="projects"
+>
+  <header class="container page-header">
+    <h1 class="t-display">{t('projects.title')}</h1>
+    <p class="t-lead page-header__lead">{t('projects.description')}</p>
+  </header>
+
+  <div class="container grid">
+    {projects.map((project) => <ProjectCard lang={lang} project={project} />)}
+  </div>
+</BaseLayout>
+
+<style>
+  .grid {
+    display: grid;
+    gap: 48px;
+    padding-top: 16px;
+  }
+
+  @media (min-width: 768px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 56px 32px;
+    }
+  }
+</style>

@@ -1,0 +1,25 @@
+---
+import TextLink from './TextLink.astro';
+
+interface Props {
+  title: string;
+  id?: string;
+  link?: { href: string; label: string };
+}
+
+const { title, id, link } = Astro.props;
+---
+
+<div class="section-header">
+  <h2 class="t-h2" id={id}>{title}</h2>
+  {link && <TextLink href={link.href}>{link.label}</TextLink>}
+</div>
+
+<style>
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+</style>

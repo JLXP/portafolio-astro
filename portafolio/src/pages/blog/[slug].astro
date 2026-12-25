@@ -1,0 +1,16 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import PostView from '@/views/PostView.astro';
+import { postRepository } from '@/modules/blog';
+
+export const getStaticPaths = (async () => {
+  const posts = await postRepository.getAll('es');
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { post } = Astro.props;
+---
+
+<PostView lang="es" post={post} />

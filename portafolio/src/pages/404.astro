@@ -1,0 +1,20 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Button from '@/components/ui/Button.astro';
+import { getLangFromUrl, routes, useTranslations } from '@/i18n';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  title={t('notFound.title')}
+  alternates={{ es: routes.home('es'), en: routes.home('en') }}
+>
+  <section class="container page-header">
+    <h1 class="t-display">{t('notFound.title')}</h1>
+    <p class="t-lead page-header__lead">{t('notFound.description')}</p>
+    <div><Button href={routes.home(lang)}>{t('notFound.back')}</Button></div>
+  </section>
+</BaseLayout>

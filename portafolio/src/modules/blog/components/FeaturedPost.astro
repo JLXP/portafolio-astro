@@ -1,0 +1,80 @@
+---
+import PostMeta from '@/components/ui/PostMeta.astro';
+import ThemedImage from '@/components/ui/ThemedImage.astro';
+import { formatDate, routes, useTranslations, type Lang } from '@/i18n';
+import { tagLabelKey, type Post } from '../index';
+
+interface Props {
+  lang: Lang;
+  post: Post;
+}
+
+const { lang, post } = Astro.props;
+const t = useTranslations(lang);
+const meta = `${formatDate(post.pubDate, lang)}, ${t('blog.minutes', { minutes: post.readingMinutes })}`;
+---
+
+<article class="featured">
+  <ThemedImage image={post.cover} alt="" class="featured__cover" loading="eager" />
+  <div class="featured__text">
+    <PostMeta tag={t(tagLabelKey(post.tag))} meta={meta} />
+    <h2 class="t-h2">
+      <a href={routes.post(lang, post.slug)} class="featured__link">{post.title}</a>
+    </h2>
+    <p class="t-lead featured__summary">{post.summary}</p>
+  </div>
+</article>
+
+<style>
+  .featured {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .featured :global(.featured__cover) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 680 / 400;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+  }
+
+  .featured__text {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .featured__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .featured:hover .featured__link {
+    color: var(--primario);
+  }
+
+  .featured__summary {
+    color: var(--texto-suave);
+  }
+
+  @media (min-width: 960px) {
+    .featured {
+      flex-direction: row;
+      align-items: center;
+      gap: clamp(32px, 3.9vw, 56px);
+    }
+
+    .featured :global(.featured__cover) {
+      flex: 0 0 56.67%;
+      width: 56.67%;
+    }
+
+    .featured__text {
+      flex: 1;
+    }
+  }
+</style>

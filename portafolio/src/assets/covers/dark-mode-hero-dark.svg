@@ -1,0 +1,23 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1200" height="420" viewBox="0 0 1200 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Portada">
+<g clip-path="url(#clip0_0_4)">
+<rect width="1200" height="420" rx="20" fill="#16305F"/>
+<path id="Forma" d="M210 210H0C0 94.017 94.017 0 210 0V210Z" fill="#3D7BEA"/>
+<path id="Forma_2" d="M0 210H210C210 325.983 115.983 420 0 420V210Z" fill="#7FB0FF"/>
+<path id="Forma_3" d="M420 210H210C210 94.017 304.017 0 420 0V210Z" fill="#3D7BEA"/>
+<path id="Forma_4" d="M210 210V420H420L210 210Z" fill="#050C1C"/>
+<path id="Forma_5" d="M630 0V210H420L630 0Z" fill="#7FB0FF"/>
+<path id="Forma_6" d="M630 0H840C840 115.983 745.983 210 630 210V0Z" fill="#FFB86B"/>
+<path id="Forma_7" d="M630 210H840L630 420V210Z" fill="#3D7BEA"/>
+<path id="Forma_8" d="M840 0H1050C1050 115.983 955.983 210 840 210V0Z" fill="#7FB0FF"/>
+<path id="Forma_9" d="M1050 210V420H840L1050 210Z" fill="#050C1C"/>
+<path id="Forma_10" d="M1260 210H1050C1050 94.017 1144.02 0 1260 0V210Z" fill="#3D7BEA"/>
+<path id="Forma_11" d="M1050 210H1260V420L1050 210Z" fill="#7FB0FF"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_4">
+<rect width="1200" height="420" rx="20" fill="white"/>
+</clipPath>
+</defs>
+</svg>

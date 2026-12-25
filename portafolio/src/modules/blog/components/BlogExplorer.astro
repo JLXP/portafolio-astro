@@ -1,0 +1,245 @@
+---
+import ThemedImage from '@/components/ui/ThemedImage.astro';
+import { useTranslations, type Lang } from '@/i18n';
+import { POST_TAGS, tagLabelKey, type Post } from '../index';
+import FeaturedPost from './FeaturedPost.astro';
+import PostCard from './PostCard.astro';
+import RssCard from './RssCard.astro';
+import searchLight from '@/assets/icons/search-light.svg';
+import searchDark from '@/assets/icons/search-dark.svg';
+
+interface Props {
+  lang: Lang;
+  posts: Post[];
+}
+
+const { lang, posts } = Astro.props;
+const t = useTranslations(lang);
+
+const [featured, ...rest] = posts;
+const usedTags = POST_TAGS.filter((tag) => posts.some((post) => post.tag === tag));
+
+/** Texto en el que se busca (sin acentos, en minúsculas). */
+const searchText = (post: Post) =>
+  `${post.title} ${post.description} ${t(tagLabelKey(post.tag))}`
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLowerCase();
+---
+
+<div class="explorer" data-blog-explorer>
+  <div class="toolbar container">
+    <label class="search">
+      <span class="sr-only">{t('blog.searchLabel')}</span>
+      <ThemedImage image={{ light: searchLight, dark: searchDark }} alt="" loading="eager" />
+      <input
+        type="search"
+        class="search__input t-body"
+        placeholder={t('blog.searchPlaceholder')}
+        autocomplete="off"
+        data-search
+      />
+    </label>
+
+    <div class="filters" role="group" aria-label={t('blog.filterLabel')}>
+      <button type="button" class="filter t-label" aria-pressed="true" data-filter="all">
+        {t('blog.filterAll')}
+      </button>
+      {
+        usedTags.map((tag) => (
+          <button type="button" class="filter t-label" aria-pressed="false" data-filter={tag}>
+            {t(tagLabelKey(tag))}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="posts container">
+    {
+      featured && (
+        <div data-post data-tag={featured.tag} data-text={searchText(featured)}>
+          <FeaturedPost lang={lang} post={featured} />
+        </div>
+      )
+    }
+
+    <ul role="list" class="grid">
+      {
+        rest.map((post) => (
+          <li data-post data-tag={post.tag} data-text={searchText(post)}>
+            <PostCard lang={lang} post={post} />
+          </li>
+        ))
+      }
+      <li class="grid__rss" data-rss>
+        <RssCard lang={lang} />
+      </li>
+    </ul>
+
+    <p class="empty t-lead" role="status" data-empty hidden>{t('blog.empty')}</p>
+  </div>
+</div>
+
+<script>
+  const normalize = (value: string) =>
+    value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim();
+
+  document.querySelectorAll<HTMLElement>('[data-blog-explorer]').forEach((explorer) => {
+    const input = explorer.querySelector<HTMLInputElement>('[data-search]');
+    const filters = explorer.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const posts = explorer.querySelectorAll<HTMLElement>('[data-post]');
+    const empty = explorer.querySelector<HTMLElement>('[data-empty]');
+    const rss = explorer.querySelector<HTMLElement>('[data-rss]');
+
+    let activeTag = 'all';
+
+    const update = () => {
+      // Cada palabra buscada debe aparecer, en cualquier orden.
+      const words = normalize(input?.value ?? '').split(/\s+/).filter(Boolean);
+      let visible = 0;
+
+      posts.forEach((post) => {
+        const matchesTag = activeTag === 'all' || post.dataset.tag === activeTag;
+        const text = post.dataset.text ?? '';
+        const matchesQuery = words.every((word) => text.includes(word));
+        const show = matchesTag && matchesQuery;
+        post.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      if (empty) empty.hidden = visible > 0;
+      if (rss) rss.hidden = visible === 0;
+    };
+
+    filters.forEach((filter) => {
+      filter.addEventListener('click', () => {
+        activeTag = filter.dataset.filter ?? 'all';
+        filters.forEach((item) => item.setAttribute('aria-pressed', String(item === filter)));
+        update();
+      });
+    });
+
+    input?.addEventListener('input', update);
+  });
+</script>
+
+<style>
+  .toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 48px;
+    padding-inline: 16px;
+    border: 1px solid var(--texto-suave);
+    border-radius: var(--radius-md);
+    cursor: text;
+  }
+
+  .search:focus-within {
+    outline: 2px solid var(--primario);
+    outline-offset: 2px;
+  }
+
+  .search :global(img) {
+    flex: none;
+    width: 20px;
+    height: 20px;
+  }
+
+  .search__input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: none;
+    color: var(--texto);
+    outline: none;
+  }
+
+  .search__input::placeholder {
+    color: var(--texto-suave);
+    opacity: 1;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .filter {
+    padding: 12px 16px;
+    border: 1px solid var(--linea);
+    border-radius: 10px;
+    color: var(--texto);
+    transition:
+      background-color var(--duration) var(--ease-out),
+      border-color var(--duration) var(--ease-out);
+  }
+
+  .filter:hover {
+    border-color: var(--primario);
+  }
+
+  .filter[aria-pressed='true'] {
+    border-color: var(--primario);
+    background: var(--primario);
+    color: var(--sobre-primario);
+  }
+
+  .posts {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding-top: 40px;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  .empty {
+    color: var(--texto-suave);
+  }
+
+  @media (min-width: 768px) {
+    .toolbar {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .search {
+      flex: 0 1 360px;
+    }
+
+    .filters {
+      justify-content: flex-end;
+    }
+
+    .posts {
+      gap: 72px;
+      padding-top: 56px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 56px 32px;
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: 72px;
+    }
+  }
+</style>

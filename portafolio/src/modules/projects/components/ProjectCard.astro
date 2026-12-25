@@ -1,0 +1,56 @@
+---
+import { routes, type Lang } from '@/i18n';
+import type { Project } from '../index';
+import ProjectCover from './ProjectCover.astro';
+import ProjectTags from './ProjectTags.astro';
+
+interface Props {
+  lang: Lang;
+  project: Project;
+  class?: string;
+}
+
+const { lang, project, class: className } = Astro.props;
+---
+
+<article class:list={['card', className]}>
+  <ProjectCover lang={lang} image={project.cover} alt={project.title} art={project.art} />
+  <div class="card__text">
+    <h3 class="t-h3">
+      <a href={routes.project(lang, project.slug)} class="card__link">{project.title}</a>
+    </h3>
+    <p class="t-body card__summary">{project.summary}</p>
+    <ProjectTags technologies={project.technologies} />
+  </div>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .card__text {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Toda la tarjeta es clicable, pero el nombre accesible es solo el título. */
+  .card__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-lg);
+  }
+
+  .card:hover .card__link {
+    color: var(--primario);
+  }
+
+  .card__summary {
+    color: var(--texto-suave);
+  }
+</style>

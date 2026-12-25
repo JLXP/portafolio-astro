@@ -1,0 +1,11 @@
+{
+  "headline": "I build web software and share what I learn",
+  "intro": "I’m Javier Leonardo Xool Pech, a Senior Developer. [One sentence on your specialty and the team you want].",
+  "about": "[Two or three sentences: the systems you build, how you work with your team and what interests you now.]",
+  "technologies": ["Astro", "TypeScript", "JavaScript", "[Technology]", "[Technology]"],
+  "experience": [
+    { "role": "[Role]", "company": "[Company]", "period": "[Year] to [Year]", "achievement": "One concrete achievement, with a number if you have it." },
+    { "role": "[Role]", "company": "[Company]", "period": "[Year] to [Year]", "achievement": "One concrete achievement, with a number if you have it." },
+    { "role": "[Role]", "company": "[Company]", "period": "[Year] to [Year]", "achievement": "One concrete achievement, with a number if you have it." }
+  ]
+}

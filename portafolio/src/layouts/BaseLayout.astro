@@ -1,0 +1,74 @@
+---
+import '@/styles/global.css';
+import ContactBand from '@/components/shared/ContactBand.astro';
+import Header, { type NavSection } from '@/components/shared/Header.astro';
+import ThemeScript from '@/components/shared/ThemeScript.astro';
+import { SITE } from '@/config/site';
+import { LOCALES, LOCALE_META, routes, useTranslations, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+  /** Título de la página; se completa con el nombre del sitio. */
+  title?: string;
+  description?: string;
+  /** URL de esta misma página en cada idioma (para el selector y hreflang). */
+  alternates: Record<Lang, string>;
+  current?: NavSection;
+  type?: 'website' | 'article';
+}
+
+const { lang, title, description, alternates, current, type = 'website' } = Astro.props;
+const t = useTranslations(lang);
+
+const pageTitle = title ? `${title} · ${SITE.brand}` : t('site.title');
+const pageDescription = description ?? t('site.description');
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang={LOCALE_META[lang].htmlLang} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <ThemeScript />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta name="author" content={SITE.author} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonical} />
+    {
+      LOCALES.map((locale) => (
+        <link
+          rel="alternate"
+          hreflang={LOCALE_META[locale].htmlLang}
+          href={new URL(alternates[locale], Astro.site)}
+        />
+      ))
+    }
+    <link rel="alternate" type="application/rss+xml" title={pageTitle} href={routes.rss(lang)} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#081226" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={LOCALE_META[lang].intl.replace('-', '_')} />
+  </head>
+  <body>
+    <a class="skip-link t-label" href="#contenido">{t('a11y.skipToContent')}</a>
+    <Header lang={lang} alternates={alternates} current={current} />
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <ContactBand lang={lang} />
+  </body>
+</html>
+
+<style>
+  main {
+    flex: 1;
+    outline: none;
+  }
+</style>

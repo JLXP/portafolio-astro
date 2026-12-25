@@ -1,0 +1,30 @@
+---
+import Tag from './Tag.astro';
+
+interface Props {
+  tag: string;
+  /** Texto secundario: "6 min" o "6 nov 2026, 6 min". */
+  meta: string;
+  class?: string;
+}
+
+const { tag, meta, class: className } = Astro.props;
+---
+
+<div class:list={['post-meta', className]}>
+  <Tag>{tag}</Tag>
+  <span class="t-small post-meta__text">{meta}</span>
+</div>
+
+<style>
+  .post-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .post-meta__text {
+    color: var(--texto-suave);
+    white-space: nowrap;
+  }
+</style>

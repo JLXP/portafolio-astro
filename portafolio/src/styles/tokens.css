@@ -1,0 +1,83 @@
+/*
+ * Design tokens · Base visual del archivo de Figma "Portafolio · Javier Xool".
+ * Los nombres de color replican las variables de Figma para que diseño y código
+ * hablen el mismo idioma.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Color · Claro */
+  --fondo: #ffffff;
+  --superficie: #f1f6fd;
+  --suave: #d9e7fd;
+  --linea: #d5e0f0;
+  --texto: #0a1a33;
+  --texto-suave: #4a5d7a;
+  --primario: #1550d4;
+  --sobre-primario: #ffffff;
+  --banda: #0b2a6b;
+  --sobre-banda: #ffffff;
+  --sobre-banda-suave: #bfd3f7;
+  --arte-1: #d9e7fd;
+  --arte-2: #1550d4;
+  --arte-3: #7db3ff;
+  --arte-4: #0b2a6b;
+  --calido: #ffb86b;
+
+  /* Tipografía */
+  --font-sans: 'Schibsted Grotesk Variable', 'Schibsted Grotesk', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  /* Radios */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+
+  /* Layout */
+  --content-max: 1200px;
+  --gutter: 20px;
+  --header-height: 72px;
+  --section-space: 64px;
+
+  /* Movimiento */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration: 160ms;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Color · Oscuro */
+  --fondo: #081226;
+  --superficie: #0f1d38;
+  --suave: #16305f;
+  --linea: #253a63;
+  --texto: #eaf1fc;
+  --texto-suave: #a3b5d1;
+  --primario: #7fb0ff;
+  --sobre-primario: #071330;
+  --banda: #0f1d38;
+  --sobre-banda: #eaf1fc;
+  --sobre-banda-suave: #a3b5d1;
+  --arte-1: #16305f;
+  --arte-2: #3d7bea;
+  --arte-3: #7fb0ff;
+  --arte-4: #050c1c;
+  --calido: #ffb86b;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: clamp(32px, 8.333vw, 120px);
+    --section-space: clamp(96px, 8.9vw, 128px);
+  }
+}
+
+@media (min-width: 960px) {
+  :root {
+    --header-height: 92px;
+  }
+}

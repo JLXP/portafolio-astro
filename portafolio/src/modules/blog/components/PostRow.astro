@@ -1,0 +1,89 @@
+---
+import PostMeta from '@/components/ui/PostMeta.astro';
+import { formatDate, routes, useTranslations, type Lang } from '@/i18n';
+import { tagLabelKey, type Post } from '../index';
+
+interface Props {
+  lang: Lang;
+  post: Post;
+  class?: string;
+}
+
+const { lang, post, class: className } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<article class:list={['row', className]}>
+  <PostMeta
+    tag={t(tagLabelKey(post.tag))}
+    meta={t('blog.minutes', { minutes: post.readingMinutes })}
+    class="row__meta"
+  />
+  <div class="row__text">
+    <h3 class="t-h3">
+      <a href={routes.post(lang, post.slug)} class="row__link">{post.title}</a>
+    </h3>
+    <p class="t-body row__description">{post.description}</p>
+  </div>
+  <time class="t-small row__date" datetime={post.pubDate.toISOString()}>
+    {formatDate(post.pubDate, lang)}
+  </time>
+</article>
+
+<style>
+  .row {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-block: 22px;
+    border-top: 1px solid var(--linea);
+  }
+
+  .row__text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .row__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .row:hover .row__link {
+    color: var(--primario);
+  }
+
+  .row__description,
+  .row__date {
+    color: var(--texto-suave);
+  }
+
+  .row__date {
+    display: none;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 768px) {
+    .row {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 32px;
+      padding-block: 28px;
+    }
+
+    .row :global(.row__meta) {
+      flex: 0 0 220px;
+    }
+
+    .row__text {
+      flex: 1;
+    }
+
+    .row__date {
+      display: block;
+    }
+  }
+</style>

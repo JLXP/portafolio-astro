@@ -1,0 +1,84 @@
+---
+import ThemedImage from '@/components/ui/ThemedImage.astro';
+import { COMPOSITIONS, type CompositionName } from './compositions';
+
+interface Props {
+  name: CompositionName;
+  /** Nota que indica qué contenido real va aquí ("Tu foto", "Captura…"). */
+  label?: string;
+  radius?: 'lg' | 'xl' | '2xl';
+  loading?: 'lazy' | 'eager';
+  class?: string;
+}
+
+const { name, label, radius = 'lg', loading = 'lazy', class: className } = Astro.props;
+const { width, height, tiles } = COMPOSITIONS[name];
+
+const pct = (value: number, total: number) => `${(value / total) * 100}%`;
+---
+
+<div
+  class:list={['art', `art--${radius}`, className]}
+  style={{ aspectRatio: `${width} / ${height}` }}
+  role="img"
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+>
+  {
+    tiles.map((tile) => (
+      <span
+        class="art__tile"
+        style={{
+          left: pct(tile.x, width),
+          top: pct(tile.y, height),
+          width: pct(tile.width, width),
+          height: pct(tile.height, height),
+        }}
+      >
+        <ThemedImage image={tile.image} alt="" class="art__img" loading={loading} />
+      </span>
+    ))
+  }
+  {label && <span class="art__label t-label" aria-hidden="true">{label}</span>}
+</div>
+
+<style>
+  .art {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: var(--arte-1);
+  }
+
+  .art--lg {
+    border-radius: var(--radius-lg);
+  }
+
+  .art--xl {
+    border-radius: var(--radius-xl);
+  }
+
+  .art--2xl {
+    border-radius: var(--radius-2xl);
+  }
+
+  .art__tile {
+    position: absolute;
+  }
+
+  .art__tile :global(.art__img) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .art__label {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    padding: 7px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--fondo);
+    color: var(--texto);
+    white-space: nowrap;
+  }
+</style>

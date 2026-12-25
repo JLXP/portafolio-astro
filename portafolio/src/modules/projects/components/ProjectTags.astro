@@ -1,0 +1,21 @@
+---
+import Tag from '@/components/ui/Tag.astro';
+
+interface Props {
+  technologies: string[];
+}
+
+const { technologies } = Astro.props;
+---
+
+<ul role="list" class="project-tags">
+  {technologies.map((technology) => <li><Tag>{technology}</Tag></li>)}
+</ul>
+
+<style>
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+</style>

@@ -1,0 +1,256 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PostMeta from '@/components/ui/PostMeta.astro';
+import TextLink from '@/components/ui/TextLink.astro';
+import ThemedImage from '@/components/ui/ThemedImage.astro';
+import { alternatesFor, formatDate, routes, useTranslations, type Lang } from '@/i18n';
+import { postRepository, tagLabelKey, type Post } from '@/modules/blog';
+import PostRow from '@/modules/blog/components/PostRow.astro';
+import TableOfContents from '@/modules/blog/components/TableOfContents.astro';
+
+interface Props {
+  lang: Lang;
+  post: Post;
+}
+
+const RELATED_POSTS = 2;
+const TAKEAWAY_ID = 'takeaway';
+
+const { lang, post } = Astro.props;
+const t = useTranslations(lang);
+
+const [{ Content, headings }, translations, posts] = await Promise.all([
+  postRepository.getContent(post),
+  postRepository.getTranslations(post.key),
+  postRepository.getAll(lang),
+]);
+
+const related = posts.filter((item) => item.id !== post.id).slice(0, RELATED_POSTS);
+
+const tocItems = [
+  ...headings.filter((heading) => heading.depth === 2).map(({ slug, text }) => ({ id: slug, text })),
+  ...(post.takeaway ? [{ id: TAKEAWAY_ID, text: t('blog.takeaway') }] : []),
+];
+
+const meta = `${formatDate(post.pubDate, lang)}, ${t('blog.minutes', { minutes: post.readingMinutes })}`;
+---
+
+<BaseLayout
+  lang={lang}
+  title={post.title}
+  description={post.description}
+  alternates={alternatesFor(translations, routes.post, routes.blog)}
+  current="blog"
+  type="article"
+>
+  <article>
+    <header class="container header">
+      <TextLink href={routes.blog(lang)} class="back-link">{t('blog.back')}</TextLink>
+      <div class="header__title">
+        <h1 class="t-h1">{post.title}</h1>
+        <PostMeta tag={t(tagLabelKey(post.tag))} meta={meta} />
+      </div>
+      <ThemedImage image={post.hero} alt="" class="header__hero" loading="eager" fetchpriority="high" />
+    </header>
+
+    <div class="container reading">
+      {
+        tocItems.length > 1 && (
+          <aside class="reading__toc">
+            <TableOfContents lang={lang} items={tocItems} />
+          </aside>
+        )
+      }
+
+      <div class="reading__content">
+        <div class="prose">
+          <Content />
+        </div>
+
+        {
+          post.takeaway && (
+            <section class="takeaway" aria-labelledby={TAKEAWAY_ID}>
+              <h2 class="t-h3" id={TAKEAWAY_ID}>{t('blog.takeaway')}</h2>
+              <p class="t-body">{post.takeaway}</p>
+            </section>
+          )
+        }
+      </div>
+    </div>
+  </article>
+
+  {
+    related.length > 0 && (
+      <section class="container related" aria-labelledby="related-title">
+        <h2 class="t-h2" id="related-title">{t('blog.keepReading')}</h2>
+        <div>
+          {related.map((item) => (
+            <PostRow lang={lang} post={item} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .header {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-top: clamp(16px, 2.8vw, 40px);
+  }
+
+  .header__title {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 900px;
+  }
+
+  .header :global(.header__hero) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1200 / 420;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+  }
+
+  .reading {
+    display: flex;
+    gap: 80px;
+    padding-top: 40px;
+  }
+
+  .reading__toc {
+    display: none;
+  }
+
+  .reading__content {
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+    width: 100%;
+    max-width: 680px;
+  }
+
+  /* Contenido Markdown */
+  .prose {
+    color: var(--texto);
+  }
+
+  .prose :global(p) {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .prose > :global(p:first-child) {
+    font-size: 18px;
+    line-height: 1.5;
+    letter-spacing: -0.003em;
+  }
+
+  .prose :global(h2) {
+    margin-top: 44px;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.28;
+    letter-spacing: -0.01em;
+  }
+
+  .prose :global(h2 + *) {
+    margin-top: 12px;
+  }
+
+  .prose :global(p + p) {
+    margin-top: 16px;
+  }
+
+  .prose :global(p + pre),
+  .prose :global(pre + p) {
+    margin-top: 16px;
+  }
+
+  .prose :global(a) {
+    color: var(--primario);
+    text-decoration: underline;
+    text-underline-position: from-font;
+  }
+
+  .prose :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+
+  .prose :global(pre) {
+    overflow-x: auto;
+    padding: 24px;
+    border-radius: 14px;
+    background: var(--superficie);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .prose :global(pre code) {
+    font-size: inherit;
+  }
+
+  .takeaway {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 28px;
+    border-radius: var(--radius-lg);
+    background: var(--suave);
+  }
+
+  .related {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-top: clamp(64px, 7.8vw, 112px);
+  }
+
+  @media (min-width: 768px) {
+    .header {
+      gap: 28px;
+    }
+
+    .reading {
+      padding-top: 72px;
+    }
+
+    .prose :global(p) {
+      font-size: 17px;
+      line-height: 1.62;
+    }
+
+    .prose > :global(p:first-child) {
+      font-size: 21px;
+      line-height: 1.5;
+      letter-spacing: -0.005em;
+    }
+
+    .prose :global(h2) {
+      font-size: 24px;
+      line-height: 1.26;
+    }
+
+    .prose :global(pre) {
+      font-size: 15px;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .reading__toc {
+      display: block;
+      flex: 0 0 240px;
+    }
+
+    .reading__toc :global(.toc) {
+      position: sticky;
+      top: calc(var(--header-height) + 24px);
+    }
+  }
+</style>

@@ -1,0 +1,27 @@
+---
+/**
+ * Renderiza la variante clara y la oscura de una imagen; el CSS global
+ * (`.themed-light` / `.themed-dark`) muestra solo la del tema activo.
+ */
+import { Image } from 'astro:assets';
+import type { ThemedImage } from '@/modules/shared/domain/themed-image';
+
+interface Props {
+  image: ThemedImage;
+  alt: string;
+  class?: string;
+  loading?: 'lazy' | 'eager';
+  fetchpriority?: 'high' | 'low' | 'auto';
+}
+
+const { image, alt, class: className, loading = 'lazy', fetchpriority } = Astro.props;
+---
+
+<Image
+  src={image.light}
+  alt={alt}
+  class:list={['themed-light', className]}
+  loading={loading}
+  fetchpriority={fetchpriority}
+/>
+<Image src={image.dark} alt={alt} class:list={['themed-dark', className]} loading="lazy" />

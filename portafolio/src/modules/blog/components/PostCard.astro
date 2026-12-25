@@ -1,0 +1,97 @@
+---
+import PostMeta from '@/components/ui/PostMeta.astro';
+import ThemedImage from '@/components/ui/ThemedImage.astro';
+import { formatDate, routes, useTranslations, type Lang } from '@/i18n';
+import { tagLabelKey, type Post } from '../index';
+
+interface Props {
+  lang: Lang;
+  post: Post;
+}
+
+const { lang, post } = Astro.props;
+const t = useTranslations(lang);
+const minutes = t('blog.minutes', { minutes: post.readingMinutes });
+---
+
+<article class="card">
+  <div class="card__media">
+    <ThemedImage image={post.cover} alt="" class="card__cover" />
+  </div>
+  <div class="card__text">
+    <PostMeta tag={t(tagLabelKey(post.tag))} meta={minutes} class="card__meta card__meta--short" />
+    <PostMeta
+      tag={t(tagLabelKey(post.tag))}
+      meta={`${formatDate(post.pubDate, lang)}, ${minutes}`}
+      class="card__meta card__meta--long"
+    />
+    <h3 class="t-h3">
+      <a href={routes.post(lang, post.slug)} class="card__link">{post.title}</a>
+    </h3>
+    <p class="t-body card__description">{post.description}</p>
+  </div>
+</article>
+
+<style>
+  /* Móvil: fila de lista sin portada, como en el diseño. */
+  .card {
+    position: relative;
+    padding-block: 22px;
+    border-top: 1px solid var(--linea);
+  }
+
+  .card__media,
+  .card :global(.card__meta--long) {
+    display: none;
+  }
+
+  .card__text {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .card__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .card:hover .card__link {
+    color: var(--primario);
+  }
+
+  .card__description {
+    color: var(--texto-suave);
+  }
+
+  @media (min-width: 768px) {
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding-block: 0;
+      border-top: 0;
+    }
+
+    .card__media {
+      display: block;
+    }
+
+    .card :global(.card__cover) {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 378 / 230;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+    }
+
+    .card :global(.card__meta--short) {
+      display: none;
+    }
+
+    .card :global(.card__meta--long) {
+      display: flex;
+    }
+  }
+</style>

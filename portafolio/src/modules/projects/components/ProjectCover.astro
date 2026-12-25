@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import PlaceholderArt from '@/components/ui/placeholder-art/PlaceholderArt.astro';
+import type { CompositionName } from '@/components/ui/placeholder-art/compositions';
+import { useTranslations, type Lang } from '@/i18n';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  lang: Lang;
+  /** Captura real; si no hay, se usa el arte provisional `art`. */
+  image?: ImageMetadata;
+  alt: string;
+  art: CompositionName;
+  radius?: 'lg' | 'xl';
+  loading?: 'lazy' | 'eager';
+  sizes?: string;
+}
+
+const { lang, image, alt, art, radius = 'lg', loading = 'lazy', sizes } = Astro.props;
+const t = useTranslations(lang);
+---
+
+{
+  image ? (
+    <Image
+      src={image}
+      alt={alt}
+      class:list={['cover', `cover--${radius}`]}
+      loading={loading}
+      sizes={sizes}
+    />
+  ) : (
+    <PlaceholderArt
+      name={art}
+      label={t('projects.screenshotLabel')}
+      radius={radius}
+      loading={loading}
+    />
+  )
+}
+
+<style>
+  .cover {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  .cover--lg {
+    border-radius: var(--radius-lg);
+  }
+
+  .cover--xl {
+    border-radius: var(--radius-xl);
+  }
+</style>

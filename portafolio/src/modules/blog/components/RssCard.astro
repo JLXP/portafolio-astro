@@ -1,0 +1,42 @@
+---
+import { routes, useTranslations, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<aside class="rss">
+  <p class="t-h3">{t('blog.rssTitle')}</p>
+  <a href={routes.rss(lang)} class="t-label rss__link">{t('blog.rssLink')}</a>
+</aside>
+
+<style>
+  .rss {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .rss {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      aspect-ratio: 378 / 230;
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      background: var(--banda);
+      color: var(--sobre-banda);
+    }
+
+    .rss__link {
+      align-self: flex-start;
+      text-decoration: underline;
+      text-decoration-thickness: from-font;
+      text-underline-position: from-font;
+    }
+  }
+</style>

@@ -1,0 +1,88 @@
+---
+import { useTranslations, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+  items: { id: string; text: string }[];
+}
+
+const { lang, items } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<nav class="toc" aria-labelledby="toc-title" data-toc>
+  <p class="t-label toc__title" id="toc-title">{t('blog.toc')}</p>
+  <ol role="list">
+    {
+      items.map((item, index) => (
+        <li>
+          <a
+            href={`#${item.id}`}
+            class="toc__link t-small"
+            aria-current={index === 0 ? 'true' : undefined}
+            data-toc-link={item.id}
+          >
+            {item.text}
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<script>
+  const links = document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]');
+  const targets = [...links]
+    .map((link) => document.getElementById(link.dataset.tocLink ?? ''))
+    .filter((target): target is HTMLElement => target !== null);
+
+  const setActive = (id: string) => {
+    links.forEach((link) => {
+      if (link.dataset.tocLink === id) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  };
+
+  // Marca el último apartado cuyo título ya pasó la parte superior.
+  const observer = new IntersectionObserver(
+    () => {
+      const offset = window.innerHeight * 0.3;
+      const current = targets.filter((target) => target.getBoundingClientRect().top <= offset).at(-1);
+      setActive((current ?? targets[0])?.id ?? '');
+    },
+    { rootMargin: '0px 0px -70% 0px', threshold: [0, 1] },
+  );
+
+  targets.forEach((target) => observer.observe(target));
+</script>
+
+<style>
+  .toc {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .toc__title {
+    color: var(--texto-suave);
+  }
+
+  .toc__link {
+    display: block;
+    padding: 9px 0 9px 14px;
+    border-left: 2px solid var(--linea);
+    color: var(--texto-suave);
+    transition:
+      color var(--duration) var(--ease-out),
+      border-color var(--duration) var(--ease-out);
+  }
+
+  .toc__link:hover,
+  .toc__link[aria-current='true'] {
+    color: var(--primario);
+  }
+
+  .toc__link[aria-current='true'] {
+    border-left-color: var(--primario);
+  }
+</style>

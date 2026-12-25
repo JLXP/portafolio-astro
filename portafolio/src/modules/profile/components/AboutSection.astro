@@ -1,0 +1,88 @@
+---
+import Tag from '@/components/ui/Tag.astro';
+import { anchorId, useTranslations, type Lang } from '@/i18n';
+import type { Profile } from '../index';
+
+interface Props {
+  lang: Lang;
+  profile: Profile;
+}
+
+const { lang, profile } = Astro.props;
+const t = useTranslations(lang);
+const id = anchorId(lang, 'about');
+---
+
+<section class="about container section" id={id} aria-labelledby={`${id}-title`}>
+  <div class="about__profile">
+    <h2 class="t-h2" id={`${id}-title`}>{t('home.aboutTitle')}</h2>
+    <p class="t-lead about__text">{profile.about}</p>
+    <ul role="list" class="about__tags">
+      {profile.technologies.map((technology) => <li><Tag>{technology}</Tag></li>)}
+    </ul>
+  </div>
+
+  <ol role="list" class="about__experience" aria-label={t('home.experienceTitle')}>
+    {
+      profile.experience.map((job) => (
+        <li class="job">
+          <h3 class="t-h3">
+            {t('home.experienceRole', { role: job.role, company: job.company })}
+          </h3>
+          <p class="t-body job__detail">
+            {job.period}. {job.achievement}
+          </p>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .about {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .about__profile {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .about__text,
+  .job__detail {
+    color: var(--texto-suave);
+  }
+
+  .about__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .job {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-block: 20px;
+    border-top: 1px solid var(--linea);
+  }
+
+  @media (min-width: 960px) {
+    .about {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: clamp(48px, 6.1vw, 88px);
+    }
+
+    .about__profile {
+      flex: 0 0 min(520px, 45%);
+    }
+
+    .about__experience {
+      flex: 1;
+    }
+  }
+</style>

@@ -1,0 +1,98 @@
+---
+import Button from '@/components/ui/Button.astro';
+import ThemedImage from '@/components/ui/ThemedImage.astro';
+import PlaceholderArt from '@/components/ui/placeholder-art/PlaceholderArt.astro';
+import { SITE } from '@/config/site';
+import { anchorId, useTranslations, type Lang } from '@/i18n';
+import type { Profile } from '../index';
+import downloadLight from '@/assets/icons/download-light.svg';
+import downloadDark from '@/assets/icons/download-dark.svg';
+
+interface Props {
+  lang: Lang;
+  profile: Profile;
+}
+
+const { lang, profile } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section class="hero container" aria-labelledby="hero-title">
+  <div class="hero__text">
+    <h1 class="t-display" id="hero-title">{profile.headline}</h1>
+    <p class="t-lead hero__intro">{profile.intro}</p>
+    <div class="hero__actions">
+      <Button href={`#${anchorId(lang, 'contact')}`} blockOnMobile>{t('cta.contact')}</Button>
+      <Button href={SITE.cvUrl} variant="outline" blockOnMobile download>
+        <ThemedImage slot="icon" image={{ light: downloadLight, dark: downloadDark }} alt="" />
+        {t('cta.downloadCv')}
+      </Button>
+    </div>
+  </div>
+
+  <!-- TODO: reemplaza el arte provisional por tu foto (<Image src={…} alt="Javier Xool" />). -->
+  <PlaceholderArt
+    name="portrait"
+    label={t('home.portraitLabel')}
+    radius="2xl"
+    loading="eager"
+    class="hero__portrait"
+  />
+</section>
+
+<style>
+  .hero {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding-top: 32px;
+  }
+
+  .hero__text {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .hero__intro {
+    color: var(--texto-suave);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 12px;
+  }
+
+  .hero :global(.hero__portrait) {
+    max-width: 400px;
+  }
+
+  @media (min-width: 768px) {
+    .hero__text {
+      gap: 26px;
+    }
+
+    .hero__actions {
+      flex-direction: row;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .hero {
+      flex-direction: row;
+      align-items: center;
+      gap: clamp(40px, 6.1vw, 88px);
+      padding-top: 64px;
+    }
+
+    .hero__text {
+      flex: 1;
+    }
+
+    .hero :global(.hero__portrait) {
+      flex: 0 0 clamp(320px, 27.8vw, 400px);
+    }
+  }
+</style>

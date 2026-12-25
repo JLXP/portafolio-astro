@@ -1,0 +1,73 @@
+---
+import ThemedImage from '@/components/ui/ThemedImage.astro';
+import { useTranslations, type Lang } from '@/i18n';
+import sunLight from '@/assets/icons/sun-light.svg';
+import sunDark from '@/assets/icons/sun-dark.svg';
+import moonLight from '@/assets/icons/moon-light.svg';
+import moonDark from '@/assets/icons/moon-dark.svg';
+
+interface Props {
+  lang: Lang;
+}
+
+const t = useTranslations(Astro.props.lang);
+---
+
+<div class="segmented" role="group" aria-label={t('a11y.themePicker')} data-theme-switcher>
+  <button
+    type="button"
+    class="segmented__option"
+    data-theme-option="light"
+    aria-label={t('a11y.themeLight')}
+    aria-pressed="false"
+  >
+    <ThemedImage image={{ light: sunLight, dark: sunDark }} alt="" loading="eager" />
+  </button>
+  <button
+    type="button"
+    class="segmented__option"
+    data-theme-option="dark"
+    aria-label={t('a11y.themeDark')}
+    aria-pressed="false"
+  >
+    <ThemedImage image={{ light: moonLight, dark: moonDark }} alt="" loading="eager" />
+  </button>
+</div>
+
+<script>
+  type Theme = 'light' | 'dark';
+
+  const root = document.documentElement;
+  const options = document.querySelectorAll<HTMLButtonElement>('[data-theme-option]');
+  const systemDark = matchMedia('(prefers-color-scheme: dark)');
+
+  const isTheme = (value: unknown): value is Theme => value === 'light' || value === 'dark';
+
+  const syncPressed = () => {
+    options.forEach((option) => {
+      option.setAttribute('aria-pressed', String(option.dataset.themeOption === root.dataset.theme));
+    });
+  };
+
+  const applyTheme = (theme: Theme) => {
+    root.dataset.theme = theme;
+    syncPressed();
+  };
+
+  options.forEach((option) => {
+    option.addEventListener('click', () => {
+      const theme = option.dataset.themeOption;
+      if (!isTheme(theme)) return;
+      localStorage.setItem('theme', theme);
+      applyTheme(theme);
+    });
+  });
+
+  // Mientras la persona no elija, se sigue la preferencia del sistema.
+  systemDark.addEventListener('change', (event) => {
+    if (isTheme(localStorage.getItem('theme'))) return;
+    applyTheme(event.matches ? 'dark' : 'light');
+  });
+
+  syncPressed();
+</script>

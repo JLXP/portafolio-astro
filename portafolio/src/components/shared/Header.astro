@@ -1,0 +1,336 @@
+---
+import Button from '@/components/ui/Button.astro';
+import ThemedImage from '@/components/ui/ThemedImage.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import ThemeSwitcher from './ThemeSwitcher.astro';
+import { SITE } from '@/config/site';
+import { anchorId, routes, useTranslations, type Lang } from '@/i18n';
+import monogramLight from '@/assets/brand/monogram-light.svg';
+import monogramDark from '@/assets/brand/monogram-dark.svg';
+import downloadLight from '@/assets/icons/download-light.svg';
+import downloadDark from '@/assets/icons/download-dark.svg';
+import closeLight from '@/assets/icons/close-light.svg';
+import closeDark from '@/assets/icons/close-dark.svg';
+import menuIcon from '@/assets/icons/menu.svg';
+
+export type NavSection = 'projects' | 'blog';
+
+interface Props {
+  lang: Lang;
+  alternates: Record<Lang, string>;
+  current?: NavSection;
+}
+
+const { lang, alternates, current } = Astro.props;
+const t = useTranslations(lang);
+
+const links = [
+  { id: 'projects', href: routes.projects(lang), label: t('nav.projects') },
+  { id: 'blog', href: routes.blog(lang), label: t('nav.blog') },
+  { id: 'about', href: routes.homeSection(lang, 'about'), label: t('nav.about') },
+  // La banda de contacto está en todas las páginas.
+  { id: 'contact', href: `#${anchorId(lang, 'contact')}`, label: t('nav.contact') },
+] as const;
+
+const download = { light: downloadLight, dark: downloadDark };
+---
+
+<header class="header">
+  <div class="header__bar">
+    <a href={routes.home(lang)} class="brand" aria-label={`${SITE.brand} · ${t('a11y.home')}`}>
+      <ThemedImage image={{ light: monogramLight, dark: monogramDark }} alt="" loading="eager" />
+      <span class="brand__name t-h3" aria-hidden="true">{SITE.brand}</span>
+    </a>
+
+    <nav class="nav" aria-label={t('a11y.mainNav')}>
+      <ul role="list" class="nav__list">
+        {
+          links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="nav__link t-label"
+                aria-current={link.id === current ? 'page' : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="controls">
+      <LanguageSwitcher lang={lang} alternates={alternates} />
+      <ThemeSwitcher lang={lang} />
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-menu-toggle
+        data-label-open={t('a11y.openMenu')}
+        data-label-close={t('a11y.closeMenu')}
+        aria-label={t('a11y.openMenu')}
+      >
+        <span class="menu-toggle__open" style={{ '--icon': `url(${menuIcon.src})` }}></span>
+        <span class="menu-toggle__close">
+          <ThemedImage image={{ light: closeLight, dark: closeDark }} alt="" loading="eager" />
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="mobile-menu" hidden data-menu>
+    <nav aria-label={t('a11y.mainNav')}>
+      <ul role="list" class="mobile-menu__list">
+        {
+          links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="mobile-menu__link t-h2"
+                aria-current={link.id === current ? 'page' : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="mobile-menu__actions">
+      <Button href={`mailto:${SITE.email}`} blockOnMobile>{t('cta.contact')}</Button>
+      <Button href={SITE.cvUrl} variant="outline" blockOnMobile download>
+        <ThemedImage slot="icon" image={download} alt="" />
+        {t('cta.downloadCv')}
+      </Button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  const desktop = matchMedia('(min-width: 960px)');
+
+  const setOpen = (open: boolean) => {
+    if (!toggle || !menu) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute(
+      'aria-label',
+      (open ? toggle.dataset.labelClose : toggle.dataset.labelOpen) ?? '',
+    );
+    menu.hidden = !open;
+    document.documentElement.classList.toggle('menu-open', open);
+  };
+
+  toggle?.addEventListener('click', () => {
+    setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  menu?.addEventListener('click', (event) => {
+    if ((event.target as HTMLElement).closest('a')) setOpen(false);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+
+  desktop.addEventListener('change', (event) => {
+    if (event.matches) setOpen(false);
+  });
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--fondo);
+  }
+
+  .header__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: var(--header-height);
+    padding-inline: 20px 12px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--texto);
+  }
+
+  .brand :global(img) {
+    width: 28px;
+    height: 28px;
+  }
+
+  .brand__name,
+  .nav {
+    display: none;
+  }
+
+  .nav__list {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+  }
+
+  .nav__link {
+    display: block;
+    padding-block: 12px;
+    border-bottom: 2px solid transparent;
+    color: var(--texto);
+    transition: color var(--duration) var(--ease-out);
+  }
+
+  .nav__link:hover,
+  .nav__link[aria-current='page'] {
+    color: var(--primario);
+  }
+
+  .nav__link[aria-current='page'] {
+    border-bottom-color: var(--primario);
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* Selectores segmentados (idioma y tema) */
+  .controls :global(.segmented) {
+    display: flex;
+    padding: 4px;
+    border-radius: var(--radius-md);
+    background: var(--superficie);
+  }
+
+  .controls :global(.segmented__option) {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    color: var(--texto-suave);
+  }
+
+  .controls :global(.segmented__option img) {
+    width: 18px;
+    height: 18px;
+  }
+
+  .controls :global(.segmented__option[aria-current='true']),
+  :global([data-theme='light']) .controls :global([data-theme-option='light']),
+  :global([data-theme='dark']) .controls :global([data-theme-option='dark']) {
+    border-color: var(--linea);
+    background: var(--fondo);
+    color: var(--primario);
+  }
+
+  .menu-toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+  }
+
+  .menu-toggle__open {
+    width: 24px;
+    height: 24px;
+    background: var(--texto);
+    mask: var(--icon) center / contain no-repeat;
+  }
+
+  .menu-toggle__close,
+  .menu-toggle[aria-expanded='true'] .menu-toggle__open {
+    display: none;
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-toggle__close {
+    display: block;
+  }
+
+  .menu-toggle__close :global(img) {
+    width: 24px;
+    height: 24px;
+  }
+
+  /* Menú móvil a pantalla completa */
+  .mobile-menu {
+    position: fixed;
+    inset: var(--header-height) 0 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+    padding: 16px 20px 32px;
+    overflow-y: auto;
+    background: var(--fondo);
+  }
+
+  .mobile-menu[hidden] {
+    display: none;
+  }
+
+  .mobile-menu__link {
+    display: block;
+    padding-block: 18px;
+    border-bottom: 1px solid var(--linea);
+    color: var(--texto);
+  }
+
+  .mobile-menu__link[aria-current='page'] {
+    color: var(--primario);
+  }
+
+  .mobile-menu__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  :global(html.menu-open) {
+    overflow: hidden;
+  }
+
+  @media (min-width: 960px) {
+    .header__bar {
+      width: min(var(--content-max), 100% - 2 * var(--gutter));
+      margin-inline: auto;
+      padding-inline: 0;
+    }
+
+    .brand__name {
+      display: block;
+    }
+
+    .nav {
+      display: block;
+    }
+
+    .controls {
+      gap: 12px;
+    }
+
+    .controls :global(.segmented__option) {
+      width: 40px;
+    }
+
+    .menu-toggle,
+    .mobile-menu {
+      display: none;
+    }
+  }
+</style>

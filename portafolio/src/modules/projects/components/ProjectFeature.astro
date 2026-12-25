@@ -1,0 +1,83 @@
+---
+import TextLink from '@/components/ui/TextLink.astro';
+import { routes, useTranslations, type Lang } from '@/i18n';
+import type { Project } from '../index';
+import ProjectCover from './ProjectCover.astro';
+import ProjectTags from './ProjectTags.astro';
+
+interface Props {
+  lang: Lang;
+  project: Project;
+}
+
+const { lang, project } = Astro.props;
+const t = useTranslations(lang);
+const href = routes.project(lang, project.slug);
+---
+
+<article class="feature">
+  <div class="feature__cover">
+    <ProjectCover lang={lang} image={project.cover} alt={project.title} art={project.art} />
+  </div>
+  <div class="feature__text">
+    <h3 class="t-h3 feature__title"><a href={href}>{project.title}</a></h3>
+    <p class="t-body feature__summary">{project.summary}</p>
+    <ProjectTags technologies={project.technologies} />
+    <TextLink href={href} aria-hidden="true" tabindex="-1" class="feature__link">
+      {t('projects.readCase')}
+    </TextLink>
+  </div>
+</article>
+
+<style>
+  .feature {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .feature__text {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .feature__title a:hover {
+    color: var(--primario);
+  }
+
+  .feature__summary {
+    color: var(--texto-suave);
+  }
+
+  .feature :global(.feature__link) {
+    display: none;
+  }
+
+  @media (min-width: 960px) {
+    .feature {
+      flex-direction: row;
+      align-items: center;
+      gap: clamp(32px, 3.9vw, 56px);
+    }
+
+    .feature__cover {
+      flex: 0 0 60%;
+    }
+
+    .feature__text {
+      flex: 1;
+    }
+
+    .feature__title {
+      font-size: 38px;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+    }
+
+    .feature :global(.feature__link) {
+      display: inline-block;
+      align-self: flex-start;
+    }
+  }
+</style>

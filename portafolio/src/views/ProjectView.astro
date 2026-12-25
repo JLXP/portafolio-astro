@@ -1,0 +1,243 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Button from '@/components/ui/Button.astro';
+import TextLink from '@/components/ui/TextLink.astro';
+import type { CompositionName } from '@/components/ui/placeholder-art/compositions';
+import { alternatesFor, routes, useTranslations, type Lang } from '@/i18n';
+import { projectRepository, type Project } from '@/modules/projects';
+import ProjectCover from '@/modules/projects/components/ProjectCover.astro';
+
+interface Props {
+  lang: Lang;
+  project: Project;
+}
+
+/** Arte provisional para las dos capturas mientras no haya imágenes reales. */
+const SCREENSHOT_ART: CompositionName[] = ['capture-1', 'capture-2'];
+
+const { lang, project } = Astro.props;
+const t = useTranslations(lang);
+const translations = await projectRepository.getTranslations(project.key);
+
+const facts = [
+  { label: t('projects.role'), value: project.role },
+  { label: t('projects.period'), value: project.period },
+  { label: t('projects.team'), value: project.team },
+  { label: t('projects.technologies'), value: project.technologies.join(', ') },
+];
+
+const story = {
+  intro: [
+    { title: t('projects.challenge'), text: project.challenge },
+    { title: t('projects.decisions'), text: project.decisions },
+  ],
+  outcome: { title: t('projects.outcome'), text: project.outcome },
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title={project.title}
+  description={project.tagline}
+  alternates={alternatesFor(translations, routes.project, routes.projects)}
+  current="projects"
+  type="article"
+>
+  <article>
+    <header class="container header">
+      <TextLink href={routes.projects(lang)} class="back-link">{t('projects.back')}</TextLink>
+      <div class="header__title">
+        <h1 class="t-h1">{project.title}</h1>
+        <p class="t-lead header__tagline">{project.tagline}</p>
+      </div>
+      {
+        (project.links.site || project.links.code) && (
+          <div class="header__actions">
+            {project.links.site && (
+              <Button href={project.links.site} target="_blank" rel="noopener noreferrer">
+                {t('projects.viewSite')}
+              </Button>
+            )}
+            {project.links.code && (
+              <Button
+                href={project.links.code}
+                variant="outline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t('projects.viewCode')}
+              </Button>
+            )}
+          </div>
+        )
+      }
+    </header>
+
+    <section class="container facts-section">
+      <ProjectCover
+        lang={lang}
+        image={project.cover}
+        alt={project.title}
+        art="project-cover"
+        radius="xl"
+        loading="eager"
+      />
+      <dl class="facts">
+        {
+          facts.map((fact) => (
+            <div class="fact">
+              <dt class="t-small">{fact.label}</dt>
+              <dd class="t-label">{fact.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <div class="container story">
+      {
+        story.intro.map((block) => (
+          <section class="story__block">
+            <h2 class="t-h2">{block.title}</h2>
+            <p class="t-lead story__text">{block.text}</p>
+          </section>
+        ))
+      }
+    </div>
+
+    <div class="container screenshots">
+      {
+        SCREENSHOT_ART.map((art, index) => (
+          <ProjectCover
+            lang={lang}
+            image={project.screenshots[index]}
+            alt={`${project.title} · ${index + 1}`}
+            art={art}
+          />
+        ))
+      }
+    </div>
+
+    <div class="container story story--outcome">
+      <section class="story__block">
+        <h2 class="t-h2">{story.outcome.title}</h2>
+        <p class="t-lead story__text">{story.outcome.text}</p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .header {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-top: clamp(16px, 2.8vw, 40px);
+  }
+
+  .header__title {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 860px;
+  }
+
+  .header__tagline,
+  .story__text,
+  .fact dt {
+    color: var(--texto-suave);
+  }
+
+  .header__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .facts-section {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding-top: 40px;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 20px;
+  }
+
+  .fact {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 18px;
+    border-top: 1px solid var(--linea);
+  }
+
+  .fact dd {
+    margin: 0;
+    color: var(--texto);
+  }
+
+  .story {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    padding-top: var(--section-space);
+  }
+
+  .story--outcome {
+    padding-top: clamp(64px, 6.7vw, 96px);
+  }
+
+  .story__block {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .screenshots {
+    display: grid;
+    gap: 24px;
+    padding-top: clamp(64px, 6.7vw, 96px);
+  }
+
+  @media (min-width: 768px) {
+    .header {
+      gap: 28px;
+    }
+
+    .facts-section {
+      gap: 40px;
+      padding-top: 64px;
+    }
+
+    .facts {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 32px;
+    }
+
+    .story {
+      gap: 72px;
+    }
+
+    .story__block {
+      flex-direction: row;
+      gap: clamp(32px, 5.6vw, 80px);
+    }
+
+    .story__block h2 {
+      flex: 0 0 min(400px, 35%);
+    }
+
+    .story__text {
+      flex: 1;
+    }
+
+    .screenshots {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+    }
+  }
+</style>
