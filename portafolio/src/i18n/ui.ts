@@ -89,7 +89,7 @@ export type UiDictionary = Record<UiKey, string>;
 const en: UiDictionary = {
   'site.title': 'Javier Xool · FullStack Developer',
   'site.description':
-    'Portfolio and blog of Javier Leonardo Xool Pech, Senior Developer: projects, technical decisions and notes on what I’m learning.',
+    'Portfolio and blog of Javier Leonardo Xool Pech, FullStack Developer: projects, technical decisions and notes on what I’m learning.',
   'a11y.skipToContent': 'Skip to content',
   'a11y.home': 'Home',
   'a11y.mainNav': 'Main navigation',
