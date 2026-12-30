@@ -1,0 +1,12 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  // Debe coincidir con el nombre del proyecto en Cloudflare.
+  "name": "portafolio-javier-xool",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist",
+    // Coincide con `trailingSlash: 'never'` de astro.config.mjs.
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
