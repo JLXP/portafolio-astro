@@ -6,7 +6,7 @@ import type { Lang } from './locales';
  * exactamente las mismas llaves (lo valida el tipo `UiDictionary`).
  */
 const es = {
-  'site.title': 'Javier Xool · Senior Developer',
+  'site.title': 'Javier Xool · FullStack Developer',
   'site.description':
     'Portafolio y blog de Javier Leonardo Xool Pech, Senior Developer: proyectos, decisiones técnicas y notas de lo que voy aprendiendo.',
   'a11y.skipToContent': 'Saltar al contenido',
