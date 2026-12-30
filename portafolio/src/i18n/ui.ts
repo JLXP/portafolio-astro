@@ -87,7 +87,7 @@ export type UiKey = keyof typeof es;
 export type UiDictionary = Record<UiKey, string>;
 
 const en: UiDictionary = {
-  'site.title': 'Javier Xool · Senior Developer',
+  'site.title': 'Javier Xool · FullStack Developer',
   'site.description':
     'Portfolio and blog of Javier Leonardo Xool Pech, Senior Developer: projects, technical decisions and notes on what I’m learning.',
   'a11y.skipToContent': 'Skip to content',
