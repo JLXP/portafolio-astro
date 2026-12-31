@@ -6,9 +6,9 @@ import type { Lang } from './locales';
  * exactamente las mismas llaves (lo valida el tipo `UiDictionary`).
  */
 const es = {
-  'site.title': 'Javier Xool · FullStack Developer',
+  'site.title': 'Javier Xool · Desarrollador Fullstack',
   'site.description':
-    'Portafolio y blog de Javier Leonardo Xool Pech, Senior Developer: proyectos, decisiones técnicas y notas de lo que voy aprendiendo.',
+    'Portafolio y blog de Javier Leonardo Xool Pech, Desarrollador Fullstack: proyectos, decisiones técnicas y notas de lo que voy aprendiendo.',
   'a11y.skipToContent': 'Saltar al contenido',
   'a11y.home': 'Inicio',
   'a11y.mainNav': 'Navegación principal',
@@ -30,6 +30,7 @@ const es = {
   'cta.emailMe': 'Escribirme',
   'cta.viewLinkedin': 'Ver LinkedIn',
 
+  'home.role': 'Desarrollador Fullstack',
   'home.portraitLabel': 'Tu foto',
   'home.projectsTitle': 'Proyectos',
   'home.projectsLink': 'Ver todos',
@@ -70,7 +71,7 @@ const es = {
   'blog.takeaway': 'Lo que aprendí',
   'blog.minutes': '{minutes} min',
 
-  'contact.title': '¿Tu equipo busca un Senior Developer?',
+  'contact.title': '¿Tu equipo busca un Desarrollador Fullstack?',
   'contact.description': 'Escríbeme y conversamos sobre el puesto o el proyecto.',
 
   'tag.astro': 'Astro',
@@ -87,9 +88,9 @@ export type UiKey = keyof typeof es;
 export type UiDictionary = Record<UiKey, string>;
 
 const en: UiDictionary = {
-  'site.title': 'Javier Xool · FullStack Developer',
+  'site.title': 'Javier Xool · Full-Stack Developer',
   'site.description':
-    'Portfolio and blog of Javier Leonardo Xool Pech, FullStack Developer: projects, technical decisions and notes on what I’m learning.',
+    'Portfolio and blog of Javier Leonardo Xool Pech, Full-Stack Developer: projects, technical decisions and notes on what I’m learning.',
   'a11y.skipToContent': 'Skip to content',
   'a11y.home': 'Home',
   'a11y.mainNav': 'Main navigation',
@@ -111,6 +112,7 @@ const en: UiDictionary = {
   'cta.emailMe': 'Email me',
   'cta.viewLinkedin': 'View LinkedIn',
 
+  'home.role': 'Full-Stack Developer',
   'home.portraitLabel': 'Your photo',
   'home.projectsTitle': 'Projects',
   'home.projectsLink': 'View all',
@@ -151,7 +153,7 @@ const en: UiDictionary = {
   'blog.takeaway': 'What I learned',
   'blog.minutes': '{minutes} min',
 
-  'contact.title': 'Is your team hiring a Senior Developer?',
+  'contact.title': 'Is your team hiring a Full-Stack Developer?',
   'contact.description': 'Write to me and we can talk about the role or the project.',
 
   'tag.astro': 'Astro',

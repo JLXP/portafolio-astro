@@ -14,7 +14,7 @@ const id = anchorId(lang, 'about');
 ---
 
 <section class="about container section" id={id} aria-labelledby={`${id}-title`}>
-  <div class="about__profile">
+  <div class="about__profile reveal">
     <h2 class="t-h2" id={`${id}-title`}>{t('home.aboutTitle')}</h2>
     <p class="t-lead about__text">{profile.about}</p>
     <ul role="list" class="about__tags">
@@ -25,7 +25,7 @@ const id = anchorId(lang, 'about');
   <ol role="list" class="about__experience" aria-label={t('home.experienceTitle')}>
     {
       profile.experience.map((job) => (
-        <li class="job">
+        <li class="job reveal">
           <h3 class="t-h3">
             {t('home.experienceRole', { role: job.role, company: job.company })}
           </h3>

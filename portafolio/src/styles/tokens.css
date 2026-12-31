@@ -45,6 +45,7 @@
   /* Movimiento */
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --duration: 160ms;
+  --duration-slow: 700ms;
 }
 
 [data-theme='dark'] {

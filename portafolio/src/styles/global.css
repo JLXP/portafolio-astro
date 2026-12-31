@@ -135,6 +135,27 @@ ol[role='list'] {
   }
 }
 
+/* Aparición al hacer scroll. Sin soporte del navegador, el contenido se ve normal. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      /* Con `var()` el minificador no fusiona la línea de tiempo en `animation`,
+         sintaxis que los navegadores descartan. */
+      --reveal-timeline: view();
+      animation: reveal linear both;
+      animation-timeline: var(--reveal-timeline);
+      animation-range: entry 0% cover 20%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}
+
 /* El diseño móvil muestra menos elementos en algunas listas */
 @media (max-width: 767px) {
   .hide-mobile {

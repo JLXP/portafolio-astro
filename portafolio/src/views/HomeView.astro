@@ -46,14 +46,16 @@ const projectsId = anchorId(lang, 'projects');
           title={t('home.projectsTitle')}
           link={{ href: routes.projects(lang), label: t('home.projectsLink') }}
         />
-        <ProjectFeature lang={lang} project={mainProject} />
+        <div class="reveal">
+          <ProjectFeature lang={lang} project={mainProject} />
+        </div>
         {otherProjects.length > 0 && (
           <div class="projects__grid">
             {otherProjects.map((project, index) => (
               <ProjectCard
                 lang={lang}
                 project={project}
-                class={index + 2 > MOBILE_PROJECTS ? 'hide-mobile' : undefined}
+                class={index + 2 > MOBILE_PROJECTS ? 'reveal hide-mobile' : 'reveal'}
               />
             ))}
           </div>
@@ -75,7 +77,7 @@ const projectsId = anchorId(lang, 'projects');
             <PostRow
               lang={lang}
               post={post}
-              class={index + 1 > MOBILE_POSTS ? 'hide-mobile' : undefined}
+              class={index + 1 > MOBILE_POSTS ? 'reveal hide-mobile' : 'reveal'}
             />
           ))}
         </div>

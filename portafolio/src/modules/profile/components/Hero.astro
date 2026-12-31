@@ -1,5 +1,6 @@
 ---
 import Button from '@/components/ui/Button.astro';
+import Tag from '@/components/ui/Tag.astro';
 import ThemedImage from '@/components/ui/ThemedImage.astro';
 import PlaceholderArt from '@/components/ui/placeholder-art/PlaceholderArt.astro';
 import { SITE } from '@/config/site';
@@ -15,11 +16,16 @@ interface Props {
 
 const { lang, profile } = Astro.props;
 const t = useTranslations(lang);
+/** Una línea por frase del titular; las siguientes llevan el color primario. */
+const headlineLines = profile.headline.split(/(?<=\.)\s+/);
 ---
 
 <section class="hero container" aria-labelledby="hero-title">
   <div class="hero__text">
-    <h1 class="t-display" id="hero-title">{profile.headline}</h1>
+    <p class="t-label hero__role">{t('home.role')}</p>
+    <h1 class="t-display" id="hero-title">
+      {headlineLines.map((line) => <><span class="hero__line">{line}</span>{' '}</>)}
+    </h1>
     <p class="t-lead hero__intro">{profile.intro}</p>
     <div class="hero__actions">
       <Button href={`#${anchorId(lang, 'contact')}`} blockOnMobile>{t('cta.contact')}</Button>
@@ -28,6 +34,9 @@ const t = useTranslations(lang);
         {t('cta.downloadCv')}
       </Button>
     </div>
+    <ul role="list" class="hero__stack" aria-label={t('projects.technologies')}>
+      {profile.technologies.map((technology) => <li><Tag>{technology}</Tag></li>)}
+    </ul>
   </div>
 
   <!-- TODO: reemplaza el arte provisional por tu foto (<Image src={…} alt="Javier Xool" />). -->
@@ -54,6 +63,25 @@ const t = useTranslations(lang);
     gap: 18px;
   }
 
+  .hero__role {
+    color: var(--primario);
+  }
+
+  .hero__line {
+    display: block;
+    text-wrap: balance;
+  }
+
+  .hero__line + .hero__line {
+    color: var(--primario);
+  }
+
+  .hero__stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
   .hero__intro {
     color: var(--texto-suave);
   }
@@ -67,6 +95,48 @@ const t = useTranslations(lang);
 
   .hero :global(.hero__portrait) {
     max-width: 400px;
+  }
+
+  /* Entrada escalonada y flotación leve del retrato */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__text > * {
+      animation: hero-enter var(--duration-slow) var(--ease-out) both;
+    }
+
+    .hero__text > :nth-child(2) {
+      animation-delay: 80ms;
+    }
+
+    .hero__text > :nth-child(3) {
+      animation-delay: 180ms;
+    }
+
+    .hero__text > :nth-child(4) {
+      animation-delay: 280ms;
+    }
+
+    .hero__text > :nth-child(5) {
+      animation-delay: 380ms;
+    }
+
+    .hero :global(.hero__portrait) {
+      animation:
+        hero-enter var(--duration-slow) var(--ease-out) 300ms backwards,
+        hero-float 7s ease-in-out 1s infinite;
+    }
+  }
+
+  @keyframes hero-enter {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+
+  @keyframes hero-float {
+    50% {
+      transform: translateY(-8px);
+    }
   }
 
   @media (min-width: 768px) {
