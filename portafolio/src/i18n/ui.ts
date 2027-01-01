@@ -71,6 +71,7 @@ const es = {
   'contact.title': '¿Tu equipo busca un Desarrollador Fullstack?',
   'contact.description': 'Escríbeme y conversamos sobre el puesto o el proyecto.',
 
+  'social.tag': '// redes',
   'social.title': 'Encuéntrame en redes',
 
   'tag.astro': 'Astro',
@@ -152,6 +153,7 @@ const en: UiDictionary = {
   'contact.title': 'Is your team hiring a Full-Stack Developer?',
   'contact.description': 'Write to me and we can talk about the role or the project.',
 
+  'social.tag': '// social',
   'social.title': 'Find me online',
 
   'tag.astro': 'Astro',

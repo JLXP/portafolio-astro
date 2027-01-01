@@ -12,27 +12,67 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
+/** Usuario de la red: último segmento de la URL del perfil. */
+const handle = (href: string) => `@${new URL(href).pathname.split('/').filter(Boolean).pop()}`;
+
 const networks = [
-  { name: 'LinkedIn', href: SITE.social.linkedin, Icon: LinkedinIcon },
-  { name: 'Instagram', href: SITE.social.instagram, Icon: InstagramIcon },
-  { name: 'GitHub', href: SITE.social.github, Icon: GithubIcon },
+  { id: 'linkedin', name: 'LinkedIn', href: SITE.social.linkedin, Icon: LinkedinIcon },
+  { id: 'instagram', name: 'Instagram', href: SITE.social.instagram, Icon: InstagramIcon },
+  { id: 'github', name: 'GitHub', href: SITE.social.github, Icon: GithubIcon },
+];
+
+/** Posición (%), tamaño (px) y ritmo (s) de cada partícula del fondo. */
+const particles = [
+  { x: 4, y: 22, size: 4, time: 9 },
+  { x: 13, y: 74, size: 6, time: 12 },
+  { x: 21, y: 40, size: 3, time: 8 },
+  { x: 30, y: 8, size: 4, time: 11 },
+  { x: 71, y: 12, size: 5, time: 10 },
+  { x: 80, y: 62, size: 4, time: 13 },
+  { x: 88, y: 32, size: 6, time: 9 },
+  { x: 96, y: 84, size: 3, time: 11 },
 ];
 ---
 
 <section class="social" aria-labelledby="social-title">
-  <h3 class="t-h3" id="social-title">{t('social.title')}</h3>
+  <div class="social__particles" aria-hidden="true">
+    {
+      particles.map(({ x, y, size, time }) => (
+        <span style={`left:${x}%;top:${y}%;width:${size}px;height:${size}px;--time:${time}s`} />
+      ))
+    }
+  </div>
+
+  <header class="social__header">
+    <p class="t-code social__tag" aria-hidden="true">{t('social.tag')}</p>
+    <h3 class="t-h2 social__title" id="social-title">{t('social.title')}</h3>
+  </header>
+
   <ul role="list" class="social__list">
     {
-      networks.map(({ name, href, Icon }) => (
-        <li>
+      networks.map(({ id, name, href, Icon }) => (
+        <li class="social__item reveal">
           <a
-            class="social__link"
+            class:list={['card', `card--${id}`]}
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${name} (${t('a11y.newWindow')})`}
+            aria-label={`${name}, ${handle(href)} (${t('a11y.newWindow')})`}
+            data-social-card
           >
-            <Icon class="social__icon" width={40} height={40} aria-hidden="true" />
+            <span class="card__tile">
+              <Icon width={28} height={28} aria-hidden="true" />
+            </span>
+            <span class="card__handle">{handle(href)}</span>
+            <svg class="card__arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M7 17 17 7M8 7h9v9"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
           </a>
         </li>
       ))
@@ -40,81 +80,197 @@ const networks = [
   </ul>
 </section>
 
+<script>
+  // El brillo de cada tarjeta sigue al cursor.
+  document.querySelectorAll<HTMLElement>('[data-social-card]').forEach((card) => {
+    card.addEventListener('pointermove', (event) => {
+      const { left, top } = card.getBoundingClientRect();
+      card.style.setProperty('--x', `${event.clientX - left}px`);
+      card.style.setProperty('--y', `${event.clientY - top}px`);
+    });
+  });
+</script>
+
 <style>
   .social {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    align-items: center;
+    gap: 36px;
+  }
+
+  .social__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+  }
+
+  .social__tag {
+    padding: 4px 14px;
+    border: 1px solid color-mix(in srgb, var(--arte-3) 40%, transparent);
+    border-radius: var(--radius-sm);
+    background: color-mix(in srgb, var(--arte-3) 14%, transparent);
+    color: var(--arte-3);
+  }
+
+  .social__title {
+    padding-bottom: 0.1em;
+    background: linear-gradient(100deg, var(--sobre-banda) 20%, var(--arte-3));
+    background-clip: text;
+    color: transparent;
   }
 
   .social__list {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-  }
-
-  .social__link {
     position: relative;
     display: grid;
-    place-items: center;
-    height: clamp(104px, 13vw, 176px);
-    overflow: hidden;
-    border: 1px solid color-mix(in srgb, var(--sobre-banda-suave) 40%, transparent);
-    border-radius: var(--radius-xl);
-    color: var(--sobre-banda);
-    transition: color 320ms var(--ease-out);
+    gap: 16px;
+    width: min(640px, 100%);
   }
 
-  /* Relleno que sube desde la base e invierte los colores */
-  .social__link::before {
+  /* Está al final de la página: debe terminar de aparecer apenas entra en pantalla */
+  .social__item.reveal {
+    animation-range: entry 0% entry 100%;
+  }
+
+  .card {
+    --brillo: #3b9bff;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 24px;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--sobre-banda) 16%, transparent);
+    border-radius: var(--radius-xl);
+    background: color-mix(in srgb, var(--sobre-banda) 7%, transparent);
+    color: var(--sobre-banda);
+    transition:
+      transform 280ms var(--ease-out),
+      border-color 280ms var(--ease-out),
+      box-shadow 280ms var(--ease-out);
+  }
+
+  .card::before {
     content: '';
     position: absolute;
-    inset: -1px;
-    background: var(--sobre-banda);
-    transform: translateY(101%);
-    transition: transform 320ms var(--ease-out);
+    inset: 0;
+    background: radial-gradient(
+      300px circle at var(--x, 52px) var(--y, 50%),
+      color-mix(in srgb, var(--brillo) 42%, transparent),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 280ms var(--ease-out);
   }
 
-  .social__link :global(.social__icon) {
+  .card > * {
     position: relative;
-    width: clamp(32px, 3.4vw, 48px);
-    height: auto;
-    transition: transform 320ms var(--ease-out);
   }
 
-  /* El contorno global usa el color primario, que apenas contrasta con la banda */
-  .social__link:focus-visible {
+  .card--linkedin {
+    --mosaico: linear-gradient(135deg, #1b86e8, #0a66c2);
+  }
+
+  .card--instagram {
+    --brillo: #f0438a;
+    --mosaico: linear-gradient(45deg, #f9a03f, #e1306c 50%, #833ab4);
+  }
+
+  .card--github {
+    --brillo: #a58bff;
+    --mosaico: linear-gradient(135deg, #3a424d, #12161c);
+  }
+
+  .card__tile {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 60px;
+    height: 60px;
+    border-radius: var(--radius-lg);
+    background: var(--mosaico);
+    color: #ffffff;
+    transition: transform 280ms var(--ease-out);
+  }
+
+  .card__handle {
+    flex: 1;
+    min-width: 0;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .card__arrow {
+    flex: none;
+    color: var(--sobre-banda-suave);
+    transition:
+      transform 280ms var(--ease-out),
+      color 280ms var(--ease-out);
+  }
+
+  .card:focus-visible {
     outline-color: var(--sobre-banda);
     border-radius: var(--radius-xl);
   }
 
-  .social__link:focus-visible,
-  .social__link:active {
-    color: var(--banda);
+  .card:is(:hover, :focus-visible) {
+    border-color: var(--brillo);
+    box-shadow: 0 10px 44px -10px color-mix(in srgb, var(--brillo) 65%, transparent);
+    transform: translateY(-3px);
   }
 
-  .social__link:focus-visible::before,
-  .social__link:active::before {
-    transform: none;
+  .card:is(:hover, :focus-visible)::before {
+    opacity: 1;
   }
 
-  @media (hover: hover) {
-    .social__link:hover {
-      color: var(--banda);
+  .card:is(:hover, :focus-visible) .card__tile {
+    transform: scale(1.08) rotate(-6deg);
+  }
+
+  .card:is(:hover, :focus-visible) .card__arrow {
+    color: var(--sobre-banda);
+    transform: translate(3px, -3px);
+  }
+
+  .social__particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .social__particles span {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--arte-3);
+    opacity: 0.55;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .social__particles span {
+      animation: social-float var(--time) ease-in-out infinite alternate;
     }
+  }
 
-    .social__link:hover::before {
+  @media (prefers-reduced-motion: reduce) {
+    .card:is(:hover, :focus-visible),
+    .card:is(:hover, :focus-visible) :is(.card__tile, .card__arrow) {
       transform: none;
     }
-
-    .social__link:hover :global(.social__icon) {
-      transform: scale(1.12);
-    }
   }
 
-  @media (min-width: 768px) {
-    .social__list {
-      gap: 20px;
+  @keyframes social-float {
+    from {
+      opacity: 0.2;
+      transform: translateY(24px);
+    }
+
+    to {
+      opacity: 0.8;
+      transform: translateY(-36px);
     }
   }
 </style>
