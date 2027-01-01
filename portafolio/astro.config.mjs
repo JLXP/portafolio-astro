@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 
 /**
- * URL pública del sitio. Se usa para RSS, enlaces canónicos y hreflang.
+ * URL pública del sitio. Se usa para enlaces canónicos y hreflang.
  * Defínela con la variable de entorno SITE_URL al desplegar.
  */
 const site = process.env.SITE_URL ?? 'http://localhost:4321';

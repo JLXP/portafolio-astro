@@ -1,0 +1,120 @@
+---
+import GithubIcon from '@/assets/icons/github.svg';
+import InstagramIcon from '@/assets/icons/instagram.svg';
+import LinkedinIcon from '@/assets/icons/linkedin.svg';
+import { SITE } from '@/config/site';
+import { useTranslations, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const networks = [
+  { name: 'LinkedIn', href: SITE.social.linkedin, Icon: LinkedinIcon },
+  { name: 'Instagram', href: SITE.social.instagram, Icon: InstagramIcon },
+  { name: 'GitHub', href: SITE.social.github, Icon: GithubIcon },
+];
+---
+
+<section class="social" aria-labelledby="social-title">
+  <h3 class="t-h3" id="social-title">{t('social.title')}</h3>
+  <ul role="list" class="social__list">
+    {
+      networks.map(({ name, href, Icon }) => (
+        <li>
+          <a
+            class="social__link"
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${name} (${t('a11y.newWindow')})`}
+          >
+            <Icon class="social__icon" width={40} height={40} aria-hidden="true" />
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .social {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .social__list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .social__link {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: clamp(104px, 13vw, 176px);
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--sobre-banda-suave) 40%, transparent);
+    border-radius: var(--radius-xl);
+    color: var(--sobre-banda);
+    transition: color 320ms var(--ease-out);
+  }
+
+  /* Relleno que sube desde la base e invierte los colores */
+  .social__link::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    background: var(--sobre-banda);
+    transform: translateY(101%);
+    transition: transform 320ms var(--ease-out);
+  }
+
+  .social__link :global(.social__icon) {
+    position: relative;
+    width: clamp(32px, 3.4vw, 48px);
+    height: auto;
+    transition: transform 320ms var(--ease-out);
+  }
+
+  /* El contorno global usa el color primario, que apenas contrasta con la banda */
+  .social__link:focus-visible {
+    outline-color: var(--sobre-banda);
+    border-radius: var(--radius-xl);
+  }
+
+  .social__link:focus-visible,
+  .social__link:active {
+    color: var(--banda);
+  }
+
+  .social__link:focus-visible::before,
+  .social__link:active::before {
+    transform: none;
+  }
+
+  @media (hover: hover) {
+    .social__link:hover {
+      color: var(--banda);
+    }
+
+    .social__link:hover::before {
+      transform: none;
+    }
+
+    .social__link:hover :global(.social__icon) {
+      transform: scale(1.12);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .social__list {
+      gap: 20px;
+    }
+  }
+</style>

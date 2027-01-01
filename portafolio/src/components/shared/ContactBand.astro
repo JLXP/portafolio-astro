@@ -1,7 +1,8 @@
 ---
+import SocialLinks from '@/components/shared/SocialLinks.astro';
 import Button from '@/components/ui/Button.astro';
 import { SITE } from '@/config/site';
-import { anchorId, routes, useTranslations, type Lang } from '@/i18n';
+import { anchorId, useTranslations, type Lang } from '@/i18n';
 
 interface Props {
   lang: Lang;
@@ -23,25 +24,13 @@ const titleId = `${anchorId(lang, 'contact')}-title`;
         <Button href={`mailto:${SITE.email}`} variant="inverse" blockOnMobile>
           {t('cta.emailMe')}
         </Button>
-        <Button
-          href={SITE.social.linkedin}
-          variant="inverse-outline"
-          blockOnMobile
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {t('cta.viewLinkedin')}
-        </Button>
       </div>
     </div>
 
+    <SocialLinks lang={lang} />
+
     <div class="contact__footer t-small">
       <p class="contact__author">{SITE.author}</p>
-      <ul role="list" class="contact__social" aria-label={t('a11y.social')}>
-        <li><a href={SITE.social.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-        <li><a href={SITE.social.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
-        <li><a href={routes.rss(lang)}>RSS</a></li>
-      </ul>
     </div>
   </div>
 </footer>
@@ -85,22 +74,8 @@ const titleId = `${anchorId(lang, 'contact')}-title`;
   }
 
   .contact__footer {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
     padding-top: 24px;
     border-top: 1px solid var(--sobre-banda-suave);
-  }
-
-  .contact__social {
-    display: flex;
-    gap: 24px;
-  }
-
-  .contact__social a {
-    text-decoration: underline;
-    text-decoration-thickness: from-font;
-    text-underline-position: from-font;
   }
 
   @media (min-width: 768px) {
@@ -118,11 +93,6 @@ const titleId = `${anchorId(lang, 'contact')}-title`;
 
     .contact__actions {
       flex-direction: row;
-    }
-
-    .contact__footer {
-      flex-direction: row;
-      justify-content: space-between;
     }
   }
 </style>

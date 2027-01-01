@@ -4,7 +4,7 @@ import ContactBand from '@/components/shared/ContactBand.astro';
 import Header, { type NavSection } from '@/components/shared/Header.astro';
 import ThemeScript from '@/components/shared/ThemeScript.astro';
 import { SITE } from '@/config/site';
-import { LOCALES, LOCALE_META, routes, useTranslations, type Lang } from '@/i18n';
+import { LOCALES, LOCALE_META, useTranslations, type Lang } from '@/i18n';
 
 interface Props {
   lang: Lang;
@@ -45,7 +45,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         />
       ))
     }
-    <link rel="alternate" type="application/rss+xml" title={pageTitle} href={routes.rss(lang)} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#081226" media="(prefers-color-scheme: dark)" />

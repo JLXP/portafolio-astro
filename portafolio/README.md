@@ -9,7 +9,7 @@ npm run check     # tipos (astro check)
 npm run build     # check + build estático en dist/
 ```
 
-Define `SITE_URL` al desplegar (RSS, canonical y hreflang): `SITE_URL=https://tu-dominio.com npm run build`.
+Define `SITE_URL` al desplegar (canonical y hreflang): `SITE_URL=https://tu-dominio.com npm run build`.
 
 ## Arquitectura
 
@@ -20,7 +20,7 @@ src/
 ├── modules/                    # Un módulo por concepto del negocio
 │   ├── blog/
 │   │   ├── domain/             # Entidad Post + contrato PostRepository (sin Astro)
-│   │   ├── infrastructure/     # Implementación con Content Collections, mapper, RSS
+│   │   ├── infrastructure/     # Implementación con Content Collections, mapper
 │   │   ├── components/         # UI propia del módulo (PostCard, BlogExplorer, TOC…)
 │   │   └── index.ts            # Barrel: tipos públicos + instancia del repositorio
 │   ├── projects/               # Misma estructura
@@ -63,5 +63,5 @@ El arte geométrico de portadas, retrato y capturas son los SVG exportados de Fi
 - Tema claro/oscuro sin parpadeo (script en línea antes del primer pintado), respeta la preferencia del sistema y recuerda la elección.
 - Rutas en español (`/`) e inglés (`/en`), con selector de idioma que enlaza la traducción exacta de cada página.
 - Blog con búsqueda (sin acentos, por palabras) y filtros por tema; índice de contenidos con el apartado activo resaltado.
-- RSS por idioma (`/rss.xml`, `/en/rss.xml`), canonical, hreflang y Open Graph.
+- Canonical, hreflang y Open Graph.
 - Menú móvil accesible (Escape, foco, bloqueo de scroll), enlace para saltar al contenido, foco visible.

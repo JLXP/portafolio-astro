@@ -18,7 +18,7 @@ const es = {
   'a11y.themeDark': 'Tema oscuro',
   'a11y.openMenu': 'Abrir menú',
   'a11y.closeMenu': 'Cerrar menú',
-  'a11y.social': 'Redes',
+  'a11y.newWindow': 'se abre en una ventana nueva',
 
   'nav.projects': 'Proyectos',
   'nav.blog': 'Blog',
@@ -28,7 +28,6 @@ const es = {
   'cta.contact': 'Contactar',
   'cta.downloadCv': 'Descargar CV',
   'cta.emailMe': 'Escribirme',
-  'cta.viewLinkedin': 'Ver LinkedIn',
 
   'home.role': 'Desarrollador Fullstack',
   'home.portraitLabel': 'Tu foto',
@@ -63,8 +62,6 @@ const es = {
   'blog.filterLabel': 'Filtrar por tema',
   'blog.filterAll': 'Todo',
   'blog.empty': 'No hay notas que coincidan con tu búsqueda.',
-  'blog.rssTitle': 'Recibe cada nota nueva en tu lector',
-  'blog.rssLink': 'Suscribirme por RSS',
   'blog.back': 'Volver al blog',
   'blog.toc': 'En esta nota',
   'blog.keepReading': 'Sigue leyendo',
@@ -73,6 +70,8 @@ const es = {
 
   'contact.title': '¿Tu equipo busca un Desarrollador Fullstack?',
   'contact.description': 'Escríbeme y conversamos sobre el puesto o el proyecto.',
+
+  'social.title': 'Encuéntrame en redes',
 
   'tag.astro': 'Astro',
   'tag.typescript': 'TypeScript',
@@ -100,7 +99,7 @@ const en: UiDictionary = {
   'a11y.themeDark': 'Dark theme',
   'a11y.openMenu': 'Open menu',
   'a11y.closeMenu': 'Close menu',
-  'a11y.social': 'Social',
+  'a11y.newWindow': 'opens in a new window',
 
   'nav.projects': 'Projects',
   'nav.blog': 'Blog',
@@ -110,7 +109,6 @@ const en: UiDictionary = {
   'cta.contact': 'Get in touch',
   'cta.downloadCv': 'Download CV',
   'cta.emailMe': 'Email me',
-  'cta.viewLinkedin': 'View LinkedIn',
 
   'home.role': 'Full-Stack Developer',
   'home.portraitLabel': 'Your photo',
@@ -145,8 +143,6 @@ const en: UiDictionary = {
   'blog.filterLabel': 'Filter by topic',
   'blog.filterAll': 'All',
   'blog.empty': 'No notes match your search.',
-  'blog.rssTitle': 'Get every new note in your reader',
-  'blog.rssLink': 'Subscribe via RSS',
   'blog.back': 'Back to the blog',
   'blog.toc': 'In this note',
   'blog.keepReading': 'Keep reading',
@@ -155,6 +151,8 @@ const en: UiDictionary = {
 
   'contact.title': 'Is your team hiring a Full-Stack Developer?',
   'contact.description': 'Write to me and we can talk about the role or the project.',
+
+  'social.title': 'Find me online',
 
   'tag.astro': 'Astro',
   'tag.typescript': 'TypeScript',

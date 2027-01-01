@@ -27,7 +27,6 @@ export const routes = {
   post: (lang: Lang, slug: string) => `${prefix(lang)}/${SEGMENTS[lang].blog}/${slug}`,
   projects: (lang: Lang) => `${prefix(lang)}/${SEGMENTS[lang].projects}`,
   project: (lang: Lang, slug: string) => `${prefix(lang)}/${SEGMENTS[lang].projects}/${slug}`,
-  rss: (lang: Lang) => `${prefix(lang)}/rss.xml`,
 } as const;
 
 export const anchorId = (lang: Lang, anchor: HomeAnchor) => ANCHORS[lang][anchor];

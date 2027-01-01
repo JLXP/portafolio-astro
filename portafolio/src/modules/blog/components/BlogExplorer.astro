@@ -4,7 +4,6 @@ import { useTranslations, type Lang } from '@/i18n';
 import { POST_TAGS, tagLabelKey, type Post } from '../index';
 import FeaturedPost from './FeaturedPost.astro';
 import PostCard from './PostCard.astro';
-import RssCard from './RssCard.astro';
 import searchLight from '@/assets/icons/search-light.svg';
 import searchDark from '@/assets/icons/search-dark.svg';
 
@@ -72,9 +71,6 @@ const searchText = (post: Post) =>
           </li>
         ))
       }
-      <li class="grid__rss" data-rss>
-        <RssCard lang={lang} />
-      </li>
     </ul>
 
     <p class="empty t-lead" role="status" data-empty hidden>{t('blog.empty')}</p>
@@ -90,7 +86,6 @@ const searchText = (post: Post) =>
     const filters = explorer.querySelectorAll<HTMLButtonElement>('[data-filter]');
     const posts = explorer.querySelectorAll<HTMLElement>('[data-post]');
     const empty = explorer.querySelector<HTMLElement>('[data-empty]');
-    const rss = explorer.querySelector<HTMLElement>('[data-rss]');
 
     let activeTag = 'all';
 
@@ -109,7 +104,6 @@ const searchText = (post: Post) =>
       });
 
       if (empty) empty.hidden = visible > 0;
-      if (rss) rss.hidden = visible === 0;
     };
 
     filters.forEach((filter) => {
