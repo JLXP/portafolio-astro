@@ -1,11 +1,39 @@
 {
   "headline": "I imagine, build and improve. One line of code at a time.",
   "intro": "I’m Javier Leonardo Xool Pech, an Information Technology engineer and full-stack developer. I build complete software, from the database to the interface.",
-  "about": "[Two or three sentences: the systems you build, how you work with your team and what interests you now.]",
-  "technologies": ["C#", "SQL", "Vue", "React", "TypeScript", "JavaScript", "Astro"],
+  "about": "I have more than 7 years of experience building applications with .NET, Vue, React and SQL Server. I design APIs with Clean Architecture, DDD and CQRS, and interfaces with reusable components. I graduated with the highest GPA in my class and I keep studying: programming to grow technically, and psychology to work better with people.",
+  "technologies": [
+    "C#",
+    ".NET",
+    "SQL Server",
+    "PostgreSQL",
+    "Vue",
+    "React",
+    "TypeScript",
+    "JavaScript",
+    "Tailwind CSS",
+    "Docker",
+    "Azure DevOps",
+    "Astro"
+  ],
   "experience": [
-    { "role": "[Role]", "company": "[Company]", "period": "[Year] to [Year]", "achievement": "One concrete achievement, with a number if you have it." },
-    { "role": "[Role]", "company": "[Company]", "period": "[Year] to [Year]", "achievement": "One concrete achievement, with a number if you have it." },
-    { "role": "[Role]", "company": "[Company]", "period": "[Year] to [Year]", "achievement": "One concrete achievement, with a number if you have it." }
+    {
+      "role": "Full Stack Developer",
+      "company": "Cotemar",
+      "period": "July 2025 to present",
+      "achievement": "I develop .NET APIs and Vue interfaces, integrate applications with SAP through MuleSoft, and create AI agents that automate repetitive tasks by up to 50%."
+    },
+    {
+      "role": "Full Stack Developer",
+      "company": "Triple I",
+      "period": "June 2022 to July 2025",
+      "achievement": "I implemented a micro frontend architecture that sped up the release of new features by 25%, and designed APIs with Clean Architecture, DDD and CQRS."
+    },
+    {
+      "role": "Full Stack Developer",
+      "company": "Universidad Tecnológica Metropolitana",
+      "period": "November 2019 to June 2022",
+      "achievement": "I developed .NET Framework web applications to track student attendance and helped teach programming classes in C#."
+    }
   ]
 }
